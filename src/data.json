@@ -1,0 +1,46 @@
+{
+  "profile": {
+    "name": "Richie Lagito",
+    "description": "A software developer exploring tech and creating premium digital experiences.",
+    "avatar": "/1763368951031.jpeg"
+  },
+  "socials": [
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/richielagito_",
+      "icon": "instagram"
+    },
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/richielagito",
+      "icon": "github"
+    },
+    {
+      "platform": "LinkedIn",
+      "url": "https://www.linkedin.com/richielagito",
+      "icon": "linkedin"
+    },
+    {
+      "platform": "Website",
+      "url": "https://www.richielagito.com",
+      "icon": "globe"
+    }
+  ],
+  "links": [
+    {
+      "title": "My Portfolio",
+      "url": "https://www.richielagito.com",
+      "description": "Check out my latest web design projects and exploring tech."
+    },
+    {
+      "title": "Memoria Dome",
+      "url": "https://memoria.richielagito.com",
+      "description": "A website dedicated to the memories that shaped who I am today."
+    },
+    {
+      "title": "Get in touch",
+      "url": "mailto:richielagito1@gmail.com",
+      "description": "Available for freelance opportunities."
+    }
+  ]
+}

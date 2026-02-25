@@ -1,65 +1,161 @@
-import Image from "next/image";
+import data from "@/data.json";
+import styles from "./page.module.css";
+import {
+  Github,
+  Linkedin,
+  Globe,
+  MapPin,
+  ArrowUpRight,
+  Instagram,
+} from "lucide-react";
+
+const iconMap: Record<string, React.ReactNode> = {
+  instagram: <Instagram size={20} />,
+  github: <Github size={20} />,
+  linkedin: <Linkedin size={20} />,
+  globe: <Globe size={20} />,
+};
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.main}>
+      {/* Top Background with Aurora and Curved Bottom */}
+      <div className={styles.headerBackground}>
+        <div className="aurora-bg-scoped">
+          <div className="aurora-orb orb-1"></div>
+          <div className="aurora-orb orb-2"></div>
+          <div className="aurora-orb orb-3"></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className={styles.curveOverlay}>
+          <svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            className={styles.curveSvg}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <path
+              d="M0 0C480 120 960 120 1440 0L1440 120L0 120Z"
+              fill="var(--bg-color)"
             />
-            Deploy Now
-          </a>
+          </svg>
+        </div>
+      </div>
+
+      <header className={styles.header}>
+        <div className={styles.avatarContainer}>
+          <img
+            src={data.profile.avatar}
+            alt={data.profile.name}
+            className={styles.avatar}
+          />
+        </div>
+        <h1 className={styles.name}>{data.profile.name}</h1>
+        <p className={styles.description}>{data.profile.description}</p>
+      </header>
+
+      <div className={styles.socials}>
+        {data.socials.map((social) => (
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            key={social.platform}
+            href={social.url}
             target="_blank"
             rel="noopener noreferrer"
+            className={styles.socialIcon}
+            aria-label={social.platform}
           >
-            Documentation
+            <span className={styles.socialIconSvg}>
+              {iconMap[social.icon] || <Globe size={20} />}
+            </span>
           </a>
+        ))}
+      </div>
+
+      <section className={styles.links}>
+        {data.links.map((link, index) => {
+          // You mentioned a "Visit our website" style for one link, possibly the primary one
+          if (index === data.links.length - 1) {
+            return (
+              <div
+                key={link.title}
+                className={styles.linkWrapper}
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.primaryLinkCard}
+                >
+                  <div className={styles.primaryLinkContent}>
+                    <Globe size={20} className={styles.primaryLinkIcon} />
+                    <span className={styles.primaryLinkTitle}>
+                      {link.title}
+                    </span>
+                  </div>
+                  <div className={styles.primaryLinkArrow}>
+                    <ArrowUpRight size={22} />
+                  </div>
+                </a>
+              </div>
+            );
+          }
+
+          return (
+            <div
+              key={link.title}
+              className={styles.linkWrapper}
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.linkCard}
+              >
+                <div className={styles.linkContent}>
+                  <div className={styles.linkHeader}>
+                    <h2 className={styles.linkTitle}>{link.title}</h2>
+                    <ArrowUpRight size={18} />
+                  </div>
+                  {link.description && (
+                    <p className={styles.linkDescription}>{link.description}</p>
+                  )}
+                </div>
+              </a>
+            </div>
+          );
+        })}
+
+        {/* Map Location Block */}
+        <div className={styles.locationCard}>
+          <img
+            src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80"
+            alt="Map location"
+            className={styles.mapImage}
+          />
+          <div className={styles.locationOverlay}>
+            <div className={styles.locationPin}>
+              <MapPin
+                size={32}
+                color="white"
+                fill="#5c5cff"
+                strokeWidth={1.5}
+              />
+            </div>
+            <div className={styles.locationBox}>
+              <span className={styles.locationName}>Indonesia, Jakarta</span>
+              <a
+                href="https://www.google.com/maps/place/Jakarta,+Indonesia"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <button className={styles.locationButton}>
+                  See My Location
+                </button>
+              </a>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
