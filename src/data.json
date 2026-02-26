@@ -38,6 +38,11 @@
       "description": "A website dedicated to the memories that shaped who I am today."
     },
     {
+      "title": "UploadItIn",
+      "url": "https://uploaditin.vercel.app",
+      "description": "A website build to grade essay more efficient, fast, and accurate."
+    },
+    {
       "title": "Get in touch",
       "url": "mailto:richielagito1@gmail.com",
       "description": "Available for freelance opportunities."

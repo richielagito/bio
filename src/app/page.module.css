@@ -16,16 +16,20 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 280px;
+  height: 25vh;
   z-index: -1;
+  overflow-x: hidden;
+  animation: revealHeader 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
 }
 
 .curveOverlay {
   position: absolute;
-  bottom: -2px; /* Pull down further to cover sub-pixel gap */
-  left: 0;
-  width: 100%;
-  height: 62px; /* Slightly taller to overlap cleanly */
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 104%;
+  height: 65px;
   line-height: 0;
 }
 
@@ -42,19 +46,21 @@
   align-items: center;
   text-align: center;
   gap: 0.75rem;
-  animation: fadeInDown 0.8s ease-out forwards;
-  margin-top: 170px; /* Push down so avatar overlaps the curve */
+  margin-top: calc(25vh - 80px);
 }
 
 .avatarContainer {
   width: 110px;
   height: 110px;
   border-radius: 50%;
-  padding: 4px; /* White border effect */
+  padding: 4px;
   background: var(--bg-color);
   position: relative;
   margin-bottom: 0.25rem;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: scale(0.5);
+  animation: avatarReveal 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
 }
 
 .avatar {
@@ -72,6 +78,9 @@
   letter-spacing: -0.02em;
   color: var(--text-primary);
   line-height: 1.1;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: textReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
 }
 
 .description {
@@ -79,6 +88,9 @@
   color: var(--text-secondary);
   max-width: 440px;
   line-height: 1.6;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: textReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
 }
 
 /* Socials */
@@ -87,9 +99,6 @@
   gap: 1rem;
   flex-wrap: wrap;
   justify-content: center;
-  animation: fadeIn 1s ease-out forwards;
-  animation-delay: 0.2s;
-  opacity: 0;
 }
 
 .socialIcon {
@@ -108,6 +117,22 @@
   overflow: hidden;
   position: relative;
   will-change: transform;
+  opacity: 0;
+  transform: scale(0) translateY(8px);
+  animation: iconPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.socialIcon:nth-child(1) {
+  animation-delay: 0.9s;
+}
+.socialIcon:nth-child(2) {
+  animation-delay: 0.97s;
+}
+.socialIcon:nth-child(3) {
+  animation-delay: 1.04s;
+}
+.socialIcon:nth-child(4) {
+  animation-delay: 1.11s;
 }
 
 .socialIcon:hover {
@@ -137,8 +162,8 @@
   flex-direction: column;
   align-items: center;
   opacity: 0;
-  transform: translateY(20px);
-  animation: slideUpFade 0.6s ease-out forwards;
+  transform: translateY(30px);
+  animation: cardSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Standard Link Card */
@@ -198,8 +223,9 @@
   overflow: hidden;
   margin-bottom: 0.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  animation: slideUpFade 0.6s ease-out forwards;
   opacity: 0;
+  transform: translateY(30px);
+  animation: cardSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
   border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
@@ -339,10 +365,56 @@
 }
 
 /* Animations */
-@keyframes fadeInDown {
+@keyframes revealHeader {
   0% {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: scaleY(0.92);
+    transform-origin: top center;
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top center;
+  }
+}
+
+@keyframes avatarReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes textReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconPop {
+  0% {
+    opacity: 0;
+    transform: scale(0) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cardSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
   }
   100% {
     opacity: 1;
@@ -359,25 +431,10 @@
   }
 }
 
-@keyframes slideUpFade {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Responsive adjustments */
 @media (max-width: 640px) {
-  .headerBackground {
-    height: 250px;
-  }
-
   .header {
-    margin-top: 170px;
+    margin-top: calc(25vh - 70px);
   }
 
   .name {

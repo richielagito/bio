@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Instagram,
 } from "lucide-react";
+import ScrollHeader from "./components/ScrollHeader";
 
 const iconMap: Record<string, React.ReactNode> = {
   instagram: <Instagram size={20} />,
@@ -19,26 +20,8 @@ const iconMap: Record<string, React.ReactNode> = {
 export default function Home() {
   return (
     <main className={styles.main}>
-      {/* Top Background with Aurora and Curved Bottom */}
-      <div className={styles.headerBackground}>
-        <div className="aurora-bg-scoped">
-          <div className="aurora-orb orb-1"></div>
-          <div className="aurora-orb orb-2"></div>
-          <div className="aurora-orb orb-3"></div>
-        </div>
-        <div className={styles.curveOverlay}>
-          <svg
-            viewBox="0 0 1440 120"
-            preserveAspectRatio="none"
-            className={styles.curveSvg}
-          >
-            <path
-              d="M0 0C480 120 960 120 1440 0L1440 120L0 120Z"
-              fill="var(--bg-color)"
-            />
-          </svg>
-        </div>
-      </div>
+      {/* Top Background with Aurora and Scroll-Driven Curve */}
+      <ScrollHeader />
 
       <header className={styles.header}>
         <div className={styles.avatarContainer}>
@@ -77,7 +60,7 @@ export default function Home() {
               <div
                 key={link.title}
                 className={styles.linkWrapper}
-                style={{ animationDelay: `${index * 0.1}s` }}
+                style={{ animationDelay: `${1.2 + index * 0.12}s` }}
               >
                 <a
                   href={link.url}
@@ -103,7 +86,7 @@ export default function Home() {
             <div
               key={link.title}
               className={styles.linkWrapper}
-              style={{ animationDelay: `${index * 0.1}s` }}
+              style={{ animationDelay: `${1.2 + index * 0.12}s` }}
             >
               <a
                 href={link.url}
